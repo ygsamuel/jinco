@@ -1,5 +1,5 @@
 // Garde le jeu pour jouer sans internet. Ne touche jamais aux sauvegardes (elles sont dans localStorage).
-const CACHE='jinco-857783c926',FICHIERS=['./','manifest.webmanifest','icone-192.png','icone-512.png','icone-pleine-512.png','icone-180.png'];
+const CACHE='jinco-9e22952f0e',FICHIERS=['./','manifest.webmanifest','icone-192.png','icone-512.png','icone-pleine-512.png','icone-180.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FICHIERS.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('jinco-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 // la page : la derniere version en ligne, sinon (pas de reseau, ou plus de 6 secondes) celle gardee dans le telephone
